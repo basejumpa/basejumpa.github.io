@@ -3,9 +3,12 @@ blogpost: true
 date: 2026-12-29
 language: English
 tags: CC-BY-SA-4.0, Python, Packaging, Software Architecture,
+excerpt: 2
 ---
 
 # «Article» Library or Application? Who Chooses the Versions of Your Dependencies
+
+**Video:** [Watch this article as a short video on YouTube](https://youtube.com/shorts/b8LCm5ZVrEU)
 
 A Python application can break on a user's machine although nobody changed the application. A lock file in the repository does not prevent this, because the user never receives it. This article shows why, with two minimal projects, and how about ten lines of code fix it.
 
