@@ -1,0 +1,13 @@
+[project]
+name = "some-lib"
+version = "1.0.0"
+description = "Spike: a library. It declares what it is compatible with."
+requires-python = ">=3.11"
+dependencies = ["rich>=13"]        # a range: the consumer's resolver decides
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
