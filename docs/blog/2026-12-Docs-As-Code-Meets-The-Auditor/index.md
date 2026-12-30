@@ -39,7 +39,17 @@ The Sphinx community has had good answers to this for years. I tried two of them
 
 ![Sphinx-Needs starts with a data model, mlx.traceability with items and relations, sphinx-tracey with a document.](_figures/three_starting_points.drawio.svg)
 
-What bothered me was the reading. Here is the same content twice, once with each approach:
+### A second world beside the document
+
+Sphinx already gives a text its structure: documents, chapters, sections, paragraphs, tables. Sphinx-Needs and mlx.traceability put a second structure beside it. You define an item with a dedicated directive. You define a link with an option of that directive, or with one more directive.
+
+![With directives, the document has chapters, sections, paragraphs and tables, and the items and links exist beside it. With sphinx-tracey, the paragraphs and sections themselves are the items.](_figures/second_world.drawio.svg)
+
+So the author works in two worlds. One is the document, made for the reader. The other one consists of items and links, made for the tool. A directive stands *inside* a section, but the section itself is not the item. While writing, you decide again and again: does this sentence belong to the document or to the item?
+
+The first world is much older than any tool. People have ordered their thoughts in chapters, sections and paragraphs for centuries. It is almost in our DNA, and nobody needs a training for it. I did not want a second world. I wanted to make the first one traceable.
+
+The reader notices the difference, too. Here is the same content twice, first with Sphinx-Needs, then with sphinx-tracey:
 
 ![Left, three framed cards with metadata from Sphinx-Needs. Right, a page with headings and paragraphs from sphinx-tracey.](_figures/cards_and_text.drawio.svg)
 
@@ -55,7 +65,19 @@ That is why I wrote [sphinx-tracey](https://hermesbaby.github.io/sphinx-tracey/)
 
 The document stays the source. The items, the links and the matrix are derived from it.
 
-This is not better for everybody. If you need typed fields, status values, schemas and complex queries, take Sphinx-Needs. [Eclipse S-CORE](https://eclipse-score.github.io/infrastructure/main/explanation/09-documentation-infrastructure.html), a large automotive project, builds its documentation on it. And no tool writes the good text between the requirements for you. The requirements of sphinx-tracey itself are a long list, too.
+### From the start or later
+
+Because the structure is already there, you can make it traceable whenever it suits you. If you know your requirements, set the IDs while you write. If your thoughts are still moving, write first, and add the IDs and relations when the text has settled.
+
+![Three steps: write the text, add IDs behind the headings, add a sentence that connects the test with the requirement. The existing text does not change.](_figures/from_the_start_or_later.drawio.svg)
+
+No paragraph has to move into a box. The example of the infusion pump needs three IDs and two short sentences, and the rest stays as it was. This also helps with documents that already exist.
+
+### A difference in philosophy
+
+This is not a ranking. Sphinx-Needs manages information objects, with typed fields and schemas. For me, a requirement is a piece of text first. Its status does not have to be a field that somebody maintains. It can come from where it happens: the pull request, the test run, the release.
+
+And no tool writes the good text for you. The requirements of sphinx-tracey itself are a long list, too.
 
 ## Gap 2: a merge is not a signature
 
@@ -65,18 +87,24 @@ A merged pull request looks like an approval. It records a lot, but not everythi
 
 Where the American rules for electronic records apply, this matters directly. [21 CFR 11.50](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11/subpart-B/section-11.50) requires a signed record to show the name, the time **and the meaning** of the signature, for example review or approval.
 
-sphinx-tracey does not close this gap, and it does not try to. Two ways are open:
+sphinx-tracey does not replace a signature, and it does not try to. But the workflow can answer the question, if you distinguish two groups of approvers:
 
-- **Define it.** A written procedure says what an approved pull request means, who may approve, and from when a release applies. The settings of the Git server enforce it.
-- **Hand it over.** The pipeline builds the released document, and the signature happens in the quality management system.
+![Engineers approve directly in the pull request. The approval of a stakeholder without a Git account becomes an item in the document, which enters the main branch through a pull request. A missing approval stops the build, a later change of the requirement does not.](_figures/approval_paths.drawio.svg)
 
-Which one is sufficient depends on your product, your market and your auditor. Decide it before the audit, not in it.
+- **Engineers** work with Git anyway. The rule is simple: everything on the main branch was reviewed and approved in a pull request. A written procedure says what this approval means and who may give it. The settings of the Git server enforce it.
+- **Stakeholders**, for example a customer or a clinical expert, usually have no Git account. Their approval becomes an item in the document: "APR-001 approves STR-001", with the date, the commit and a reference to the evidence, such as signed minutes.
+
+Both paths meet in the pull request. There, an engineer checks that the evidence of the stakeholder exists. And if a stakeholder requirement has no approval, Tracey can stop the build.
+
+Two limits remain. The approval item is a claim, not a signature. Where a regulation requires a signature, it belongs in the quality management system. And the link points to the requirement, not to a certain version of it. If the text changes after the approval, no tool warns you in this setup. The configuration and the limits are described in [Ideas and impulses](https://hermesbaby.github.io/sphinx-tracey/15-ideas-and-impulses.html).
+
+What is sufficient depends on your product, your market and your auditor. Decide it before the audit, not in it.
 
 ## Gap 3: who checks the checker?
 
 As soon as a decision relies on a tool, the tool itself becomes a question. ISO 13485 asks in section 4.1.6 for a [risk-based validation](https://www.vde.com/topics-en/health/consulting/validation-of-qms-software) of software used in the quality management system, before its first use. A traceability tool that feeds your release decision is a candidate.
 
-So the useful question is not "does it work?" but "**how does it fail, and would I notice?**" Here are two mistakes that I made on purpose:
+So the useful question is not "does it work?" but "**how does it fail, and would I notice?**" Here are two deliberate mistakes:
 
 ![A typo in the ID stops the build. An unknown sentence passes the build and is only found by the coverage check.](_figures/loud_and_silent.drawio.svg)
 
