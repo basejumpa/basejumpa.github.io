@@ -10,6 +10,14 @@ excerpt: 2
 
 **The agent wrote it. You sign it.**
 
+```{figure} _figures/audit_bingo.svg
+:alt: Comic scene in a bingo hall. An auditor draws the ball REQ-815 and asks who has the test. One engineer clutches a four-leaf clover and hopes for a lucky commit. A robot has stamped its whole card and shouts "Bingo! ...probably". A calm engineer has risk, requirement and test linked on her card and answers "TC-4711. Next question?"
+:width: 100%
+:align: center
+
+The icons of HermesBaby and sphinx-tracey are © Alexander Mann-Wahrenberg and not covered by CC BY-SA.
+```
+
 The build was green. The test was gone. All it took was one harmless sentence in the specification.
 
 > This test verifies REQ-001 under normal conditions.
