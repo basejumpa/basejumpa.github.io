@@ -102,6 +102,7 @@ language = config.DOC__LANGUAGE
 
 exclude_patterns = [
     "**/README.md",
+    "**/_listings/**",
 ]
 
 ## Let's expand `some string` to `some string` instead of *some string*
