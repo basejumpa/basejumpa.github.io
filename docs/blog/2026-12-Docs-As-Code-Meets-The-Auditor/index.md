@@ -35,7 +35,7 @@ So every item needs an **identity** that survives when text moves to another fil
 
 ### Three tools, three starting points
 
-Sphinx has had good answers to this for years. I tried two of them, [Sphinx-Needs](https://sphinx-needs.readthedocs.io) and [mlx.traceability](https://github.com/melexis/sphinx-traceability-extension). Both work. They start from a different place than I do:
+The Sphinx community has had good answers to this for years. I tried two of them, [Sphinx-Needs](https://sphinx-needs.readthedocs.io) and [mlx.traceability](https://github.com/melexis/sphinx-traceability-extension). Both work. They start from a different place than I do:
 
 ![Sphinx-Needs starts with a data model, mlx.traceability with items and relations, sphinx-tracey with a document.](_figures/three_starting_points.drawio.svg)
 
